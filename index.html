@@ -1315,7 +1315,6 @@
                     flex-direction: column;
                     flex-wrap: nowrap;
                     gap: 0.875rem;
-                    text-align: center;
                     --bar-l: transparent;
                     --bar-r: transparent;
                     --bar-t: var(--accent);
@@ -1332,13 +1331,6 @@
                 }
             }
 
-            /* Phones: last line centred */
-            .research-overview,
-            .research-area p,
-            .new-lab-note {
-                text-align-last: center;
-            }
-
             /* Topic names wrap only after the x, never mid-word */
             .research-overview .x::after {
                 content: "\200B";
@@ -1351,6 +1343,10 @@
             section h2,
             .research-area h3 {
                 line-height: 1.2;
+            }
+
+            .research-area h3 {
+                text-align: left;
             }
 
             /* Longest card title fits one line from 360px */
@@ -1366,7 +1362,6 @@
 
             .software-entry,
             .funding-entry {
-                text-align: center;
                 display: flex;
                 flex-direction: column;
                 gap: 0.15rem;
@@ -1383,16 +1378,6 @@
             .software-entry .x,
             .funding-entry .x {
                 display: none;
-            }
-
-            .pub {
-                text-align: center;
-            }
-
-            .pub-meta,
-            .pub-head,
-            .pub-head .pub-badges {
-                justify-content: center;
             }
 
             /* Narrow screens, mouse or touch: title on top, journal and badges below */
@@ -1420,18 +1405,12 @@
                 text-align: center;
             }
 
-            .pub.first-author,
-            .pub.last-author {
-                border-left: none;
-                border-top: var(--line) solid var(--ring);
-                padding-left: var(--card-pad-x);
-                padding-top: var(--card-pad-y);
-            }
+
 
             @media (hover: hover) {
                 .pub.first-author:hover,
                 .pub.last-author:hover {
-                    box-shadow: inset var(--line) 0 0 0 var(--ring), inset calc(-1 * var(--line)) 0 0 0 var(--ring), inset 0 calc(-1 * var(--line)) 0 0 var(--ring);
+                    box-shadow: inset 0 var(--line) 0 0 var(--ring), inset calc(-1 * var(--line)) 0 0 0 var(--ring), inset 0 calc(-1 * var(--line)) 0 0 var(--ring);
                 }
             }
 
@@ -1450,8 +1429,14 @@
                 height: 6rem;
             }
 
+            /* Names shrink so GUARRACINO fits one line */
+            .team-member {
+                container-type: inline-size;
+            }
+
             .team-member h3 {
-                font-size: 1rem;
+                font-size: min(1rem, 12.5cqi);
+                overflow-wrap: normal;
             }
 
             .team-member .role {
