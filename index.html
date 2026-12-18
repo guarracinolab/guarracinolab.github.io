@@ -5,18 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
     <script>
-        // Theme: saved choice, else system setting
-        var themePref = null, themeMedia = matchMedia('(prefers-color-scheme: dark)');
+        // Theme: light unless dark was chosen
+        var themePref = null;
         try { themePref = localStorage.getItem('theme'); } catch (e) { console.warn('Theme: storage blocked', e); }
         function applyTheme() {
-            var dark = themePref ? themePref === 'dark' : themeMedia.matches, root = document.documentElement;
+            var dark = themePref === 'dark', root = document.documentElement;
             root.dataset.theme = dark ? 'dark' : 'light';
             document.querySelectorAll('source[data-dark]').forEach(function(s) { s.media = dark ? 'all' : 'not all'; });
             var b = document.querySelector('.theme-toggle');
             if (b) b.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
         }
         applyTheme();
-        themeMedia.addEventListener('change', applyTheme);
     </script>
     <title>Guarracino Lab | Translational Pangenomics</title>
     <meta name="description" content="We build and analyze pangenomes to study genome variation, cancer, and complex disease. Translational Genomics Research Institute, Phoenix, AZ.">
@@ -108,24 +107,6 @@
             --hl-last-bg: rgba(240, 153, 94, 0.14);
         }
         :root[data-theme="dark"] .research-area img { background: var(--bg); }
-        /* Without JavaScript: follow the system setting */
-        @media (prefers-color-scheme: dark) {
-            :root:not([data-theme]) {
-                color-scheme: dark;
-                --bg: #141615;
-                --bg-alt: #1f2220;
-                --text: #e6e4e0;
-                --text-muted: #a9a9a6;
-                --accent: #7cc4a4;
-                --accent-light: #2d5a4a;
-                --border: #3b3f3c;
-                --x: #e86a78;
-                --hl-first: rgba(124, 196, 164, 0.14);
-                --hl-last: #f0995e;
-                --hl-last-bg: rgba(240, 153, 94, 0.14);
-            }
-            :root:not([data-theme]) .research-area img { background: var(--bg); }
-        }
 
         * {
             margin: 0;
@@ -1902,16 +1883,15 @@
     </main>
 
     <footer>
-        <a href="https://www.tgen.org/" target="_blank"><picture><source data-dark media="(prefers-color-scheme: dark)" srcset="images/partners/tgen-dark.png"><img src="images/partners/tgen.png" width="686" height="252" loading="lazy" alt="TGen"></picture></a>
-        <a href="https://www.cityofhope.org/" target="_blank"><picture><source data-dark media="(prefers-color-scheme: dark)" srcset="images/partners/coh-dark.png"><img src="images/partners/coh.png" width="600" height="252" loading="lazy" alt="City of Hope"></picture></a>
+        <a href="https://www.tgen.org/" target="_blank"><picture><source data-dark media="not all" srcset="images/partners/tgen-dark.png"><img src="images/partners/tgen.png" width="686" height="252" loading="lazy" alt="TGen"></picture></a>
+        <a href="https://www.cityofhope.org/" target="_blank"><picture><source data-dark media="not all" srcset="images/partners/coh-dark.png"><img src="images/partners/coh.png" width="600" height="252" loading="lazy" alt="City of Hope"></picture></a>
         <p><span id="year"></span> Guarracino<span class="x">&times;</span>Lab</p>
     </footer>
 
     <script>
-        // Theme button: flip the shown theme; matching the system means auto
+        // Theme button: flip; only dark is saved
         document.querySelector('.theme-toggle').addEventListener('click', function() {
-            var want = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-            themePref = (want === 'dark') === themeMedia.matches ? null : want;
+            themePref = document.documentElement.dataset.theme === 'dark' ? null : 'dark';
             try { themePref ? localStorage.setItem('theme', themePref) : localStorage.removeItem('theme'); } catch (e) { console.warn('Theme: choice not saved', e); }
             applyTheme();
         });
